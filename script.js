@@ -158,10 +158,39 @@ function refreshGame() {
 
 
 function gameStart() {
+    
     let input_p1_name = document.getElementById("user1").value;
     let input_p2_name = document.getElementById("user2").value;
 
     document.getElementById("player1").innerHTML = input_p1_name;
     document.getElementById("player2").innerHTML = input_p2_name;
 
+}
+function Restart(){
+    run = true;
+    playground = [
+        [-1, -1, -1],
+        [-1, -1, -1],
+        [-1, -1, -1]
+    ]
+    let restart  = document.getElementById("matrix");
+    restart.innerHTML = `<table border="1" <tr>
+            <td class="box" id="0,0" onclick="playTurn(0,0)"></td>
+            <TD class="box" id="0,1" onclick="playTurn(0,1)"></TD>
+            <td class="box" id="0,2" onclick="playTurn(0,2)"></td>
+            </tr>
+            <tr>
+
+                <td class="box" id="1,0" onclick="playTurn(1,0)"></td>
+                <td class="box" id="1,1" onclick="playTurn(1,1)"></td>
+                <td class="box" id="1,2" onclick="playTurn(1,2)"></td>
+            </tr>
+            <tr>
+                <td class="box" id="2,0" onclick="playTurn(2,0)"></td>
+                <td class="box" id="2,1" onclick="playTurn(2,1)"></td>
+                <td class="box" id="2,2" onclick="playTurn(2,2)"></td>
+            </tr>
+        </table>
+        <br>
+`
 }
