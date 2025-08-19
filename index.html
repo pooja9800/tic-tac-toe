@@ -1,0 +1,173 @@
+<html>
+
+<head>
+    <title>Tic toc toe Game</title>
+    <script src="script.js"></script>
+    <style>
+        * {
+            background-color: rgb(241, 235, 235);
+            margin: 0%;
+        }
+
+        .box {
+            height: 100px;
+            width: 100px;
+            background-color: rgb(238, 10, 10);
+        }
+
+        .box:hover {
+            background-color: aliceblue;
+        }
+
+        .userBox {
+
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 100px;
+            margin-top: 50px;
+        }
+
+
+        .text {
+            height: 50px;
+            width: 100px;
+            border: solid 2px black;
+            margin-left: 800px;
+            text-align: center;
+            background-color: black;
+            color: white;
+            border-radius: 30px;
+
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .user {
+            background-color: green;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 20px;
+            color: rgb(243, 235, 235);
+          
+        }
+
+        .startbtn button {
+            color: white;
+            background-color: rgb(245, 26, 26);
+            height: 50px;
+            border-radius: 20px;
+            margin-left: 60px;
+            font-size:15px ;
+           box-shadow: 20px white;
+
+            
+        }
+        .refreshBtn button {
+            color: white;
+            background-color: rgb(245, 26, 26);
+            height: 50px;
+            border-radius: 20px;
+            margin-left: 60px;
+            font-size:15px ;
+           box-shadow: 20px white;
+
+            
+        }
+
+        ::placeholder {
+            font-size: 13px;
+            color: rgb(250, 246, 246,50%);
+           
+            /* Firefox */
+        }
+        .turnBox{
+             display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            
+            margin-bottom: 0%;
+           
+
+        }
+
+        .giveTurn{
+            background-color: rgb(233, 31, 16);
+            color: white;
+            font-weight:bolder;
+
+        }
+
+        .turnBox .turn{
+            padding: 30px;
+            border:2px solid red;
+        }
+
+        .loseWon{
+            height: 100px;
+            width: 100px;
+          margin-left: 20px;
+          padding: 30px;
+          font-size: 30px;
+          align-items: center;
+        }
+          </style>
+
+    <script src="script.js"></script>
+
+</head>
+
+<body>
+    <div class="container">
+        <div id="inputHolders">
+            <input type="text" placeholder="First user" class="user" id="user1" ><br>
+            <input type="text" placeholder="Second user" class="user" id="user2">
+        </div><br><br>
+        <div class="startbtn" ><button id="startbtn" onclick="gameStart()">Start Game</button><br><br><button id="refreshBtn" onclick="refreshGame()">Refresh</button></div>
+        <br><br>
+        
+    </div>
+    <div class="turnBox" id="nameTurnBox">
+            <div id="player1" class="turn giveTurn">Player 1</div>
+            <div id="player2" class="turn">Player 2</div>
+        </div>
+
+
+    <div class="userBox" id="matrix">
+
+        <table border="1" <tr>
+            <td class="box" id="0,0" onclick="playTurn(0,0)"></td>
+            <TD class="box" id="0,1" onclick="playTurn(0,1)"></TD>
+            <td class="box" id="0,2" onclick="playTurn(0,2)"></td>
+            </tr>
+            <tr>
+
+                <td class="box" id="1,0" onclick="playTurn(1,0)"></td>
+                <td class="box" id="1,1" onclick="playTurn(1,1)"></td>
+                <td class="box" id="1,2" onclick="playTurn(1,2)"></td>
+            </tr>
+            <tr>
+                <td class="box" id="2,0" onclick="playTurn(2,0)"></td>
+                <td class="box" id="2,1" onclick="playTurn(2,1)"></td>
+                <td class="box" id="2,2" onclick="playTurn(2,2)"></td>
+            </tr>
+        </table>
+        <br>
+<div id="loseWon" class="loseWon"></div>
+<div class="restartBtn"><button>Restart</button></div>
+    </div>
+    
+    <br>
+
+    </div>
+
+</body>
+
+</html>
