@@ -5,20 +5,24 @@
     <script src="script.js"></script>
     <style>
         * {
-            background-color: rgb(241, 235, 235);
+            background-color: rgb(4, 5, 26);
             margin: 0%;
+            color: white;
         }
 
         .box {
             height: 100px;
             width: 100px;
-            background-color: rgb(238, 10, 10);
+            background-color: rgb(12, 149, 212);
+              box-shadow:  white;
         }
 
         .box:hover {
             background-color: aliceblue;
         }
-
+        .userBox table{
+            border: solid 2px white;
+        }
         .userBox {
 
 
@@ -27,6 +31,9 @@
             justify-content: center;
             margin-left: 100px;
             margin-top: 50px;
+            
+              
+              
         }
 
 
@@ -39,45 +46,54 @@
             background-color: black;
             color: white;
             border-radius: 30px;
-
+             text-shadow: 0 0 3px #00aeff;
+             border: solid 2px white;
+  box-shadow: 3px 4px 10px 2px rgb(253, 252, 253);
         }
 
         .container {
             display: flex;
             justify-content: center;
             align-items: center;
+            gap: 30px;
+            
 
         }
+         
 
         .user {
-            background-color: green;
+            background-color:#00aeff;
             padding: 20px;
             margin-top: 20px;
             border-radius: 20px;
             color: rgb(243, 235, 235);
+            border-color: white;
+              box-shadow: 3px 4px 10px 2px rgb(253, 252, 253);
 
         }
 
         .startbtn button {
             color: white;
-            background-color: rgb(245, 26, 26);
+            background-color: rgb(247, 22, 135);
             height: 50px;
             border-radius: 20px;
             margin-left: 60px;
             font-size: 15px;
             box-shadow: 20px white;
+            box-shadow: 3px 4px 10px 2px rgb(253, 252, 253);
 
 
         }
 
         .refreshBtn button {
             color: white;
-            background-color: rgb(245, 26, 26);
+            background-color: rgb(247, 22, 135);
             height: 50px;
             border-radius: 20px;
             margin-left: 60px;
             font-size: 15px;
             box-shadow: 20px white;
+              box-shadow: 3px 4px 10px 2px rgb(253, 252, 253);
 
 
         }
@@ -85,6 +101,7 @@
         ::placeholder {
             font-size: 13px;
             color: rgb(250, 246, 246, 50%);
+              box-shadow: 3px 4px 10px 2px rgb(253, 252, 253);
 
             /* Firefox */
         }
@@ -96,20 +113,23 @@
             margin-top: 30px;
 
             margin-bottom: 0%;
+          
 
 
         }
 
         .giveTurn {
-            background-color: rgb(233, 31, 16);
+            background-color:  rgb(247, 22, 135);
             color: white;
             font-weight: bolder;
+              box-shadow: 3px 4px 10px 2px rgb(237, 241, 243);
+
 
         }
 
         .turnBox .turn {
             padding: 30px;
-            border: 2px solid red;
+            border: 2px solid rgb(240, 235, 235);
         }
 
         .loseWon {
@@ -122,11 +142,27 @@
         }
 
         .restartBtn button {
-            background-color: black;
+            background-color: rgb(247, 22, 135);
             color: white;
             font-size: 20px;
-            margin-left: 680px;
+              box-shadow: 3px 4px 10px 2px rgb(253, 252, 253);
+              border-radius: 10px;
+           
+            
         }
+
+        .turn p {
+            text-align: center;
+        }
+
+        .rightside {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            
+        }
+
     </style>
 
     <script src="script.js"></script>
@@ -135,7 +171,7 @@
 
 <body>
     <div class="container">
-        <div id="inputHolders">
+        <div class = "inputHolders" id="inputHolders">
             <input type="text" placeholder="First user" class="user" id="user1"><br>
             <input type="text" placeholder="Second user" class="user" id="user2">
         </div><br><br>
@@ -144,15 +180,22 @@
         <br><br>
 
     </div>
+    
     <div class="turnBox" id="nameTurnBox">
-        <div id="player1" class="turn giveTurn">Player 1</div>
-        <div id="player2" class="turn">Player 2</div>
+        <div id="player1" class="turn giveTurn" >Player 1
+            <br>
+            <p id="count1">0</p>
+        </div>
+        <div id="player2" class="turn">Player 2 <br>
+            <p id="count2">0</p>
+        </div>
     </div>
+    
 
 
-    <div class="userBox" id="matrix">
+    <div class="userBox" id="matrix" >
 
-        <table border="1" <tr>
+        <table border="1"> <tr>
             <td class="box" id="0,0" onclick="playTurn(0,0)"></td>
             <TD class="box" id="0,1" onclick="playTurn(0,1)"></TD>
             <td class="box" id="0,2" onclick="playTurn(0,2)"></td>
@@ -170,14 +213,19 @@
             </tr>
         </table>
         <br>
+
+
+    </div>
+    <div class="rightside">
         
+        <div id="loseWon" class="loseWon"></div>
+        <div class="restartBtn" id="restartBtn" onclick="Restart()"><button>Restart</button></div>
+        
+    </div>
+    <div class="loseWon" id="loseWon"></div>
 
     </div>
-    <br><div id="loseWon" class="loseWon"></div>
-    <div class="restartBtn" id="restartBtn" onclick="Restart()"><button>Restart</button></div>
-    <br>
 
-    </div>
 
 </body>
 
